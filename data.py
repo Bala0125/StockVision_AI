@@ -173,7 +173,7 @@ def save_stored(ticker: str, df: pd.DataFrame) -> Path:
     old = load_stored(ticker)
     merged = df if old is None else pd.concat([old, df])
     merged = merged[~merged.index.duplicated(keep="last")].sort_index()
-    merged.to_csv(path, float_format="%.6f")
+    merged.to_csv(path, float_format="%.6f", lineterminator="\n")
     return path
 
 
@@ -257,7 +257,7 @@ def update_data_sources(ticker: str, df: pd.DataFrame, period: str, kind: str = 
         config.BENCHMARK_US: "S&P 500 index - benchmark for US tickers (beta)",
         config.BENCHMARK_INDIA: "NIFTY 50 index - benchmark for NSE (.NS) tickers (beta)",
     }
-    config.DATA_MANIFEST_JSON.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    config.DATA_MANIFEST_JSON.write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
     write_data_sources_md(manifest)
 
 
@@ -320,7 +320,7 @@ def write_data_sources_md(manifest: dict[str, Any] | None = None) -> None:
     for b, desc in manifest.get("benchmarks", {}).items():
         lines.append(f"- **{b}** – {desc}")
     lines.append("")
-    config.DATA_SOURCES_MD.write_text("\n".join(lines), encoding="utf-8")
+    config.DATA_SOURCES_MD.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def last_download_time(ticker: str) -> datetime | None:

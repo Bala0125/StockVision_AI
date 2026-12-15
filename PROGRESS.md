@@ -5,7 +5,7 @@
 ### Part A – Working app
 - [x] Phase 1 – Setup (folders, venv, pinned deps, git, this file)
 - [x] Phase 2 – data.py + indicators.py (+ stored CSVs, DATA_SOURCES.md, manifest)
-- [ ] Phase 3 – model.py (XGBoost, chronological split, baselines)
+- [x] Phase 3 – model.py (XGBoost, chronological split, baselines)
 - [ ] Phase 4 – sentiment.py + risk.py
 - [ ] Phase 5 – engine.py (multi-factor decision engine)
 - [ ] Phase 6 – portfolio.py + analysis history (SQLite)
@@ -38,3 +38,18 @@
 - Offline fallback verified two ways: a pytest with a mocked download, and a manual run with
   `HTTPS_PROXY` pointed at a dead port (MSFT served from CSV with notice; unknown ticker gave
   the "could not reach Yahoo" error).
+- **Regressor predicts next-day return, converted to next-day close** (trees cannot
+  extrapolate price levels; AAPL's test prices are above its training maximum). Metrics are
+  computed on the price level against the naive "tomorrow = today" price.
+- **Production refit**: after evaluation on the held-out 20%, the shipped model is refit on all
+  labelled rows with the tree count found by early stopping. Reported metrics always come from
+  the evaluation model on the untouched test set.
+- **Class balancing** (`scale_pos_weight` = down/up count on training rows only): without it, the
+  classifier's probabilities all sat above 0.5 (the up-day base rate), so it answered "UP" for
+  every test day (accuracy = always-up baseline, 0 down-day recall). With balancing it makes
+  real up/down calls. This was decided from the degenerate confusion matrix, not by tuning for
+  test accuracy, and no further tuning was done against the test set.
+- **Honest result (first real run, 2026-12-15, test = last ~2 years):** the model is roughly as
+  good as the naive baselines, not better. Next-day direction accuracy is 46-50% (always-up
+  44-51%); price MAE is within ~1% of the naive baseline. See `models/*_metrics.json`.
+  The product therefore presents the ML factor as one weak input among four, not as a forecast.

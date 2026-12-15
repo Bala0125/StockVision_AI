@@ -1,0 +1,217 @@
+{
+  "ticker": "RELIANCE.NS",
+  "model_version": 1,
+  "trained_at_utc": "2026-12-15 16:05:15 UTC",
+  "n_rows": 2381,
+  "n_train_fit": 1619,
+  "n_valid": 286,
+  "n_test": 476,
+  "train_period": [
+    "2017-02-23",
+    "2024-11-11"
+  ],
+  "valid_period": [
+    "2023-09-12",
+    "2024-11-11"
+  ],
+  "test_period": [
+    "2024-11-12",
+    "2026-12-14"
+  ],
+  "regression": {
+    "model": {
+      "MAE": 13.434072075179362,
+      "RMSE": 18.39560528790312,
+      "R2": 0.9665056284899376,
+      "MAPE_pct": 0.9991074907213697
+    },
+    "naive_yesterday_price": {
+      "MAE": 13.342644737394956,
+      "RMSE": 18.404848801915126,
+      "R2": 0.9664719592006021,
+      "MAPE_pct": 0.991622973016394
+    },
+    "model_directional_accuracy": 0.4894957983193277,
+    "best_n_trees": 86
+  },
+  "classification": {
+    "model": {
+      "accuracy": 0.5021008403361344,
+      "precision": 0.4954128440366973,
+      "recall": 0.4595744680851064,
+      "f1": 0.4768211920529801,
+      "confusion_matrix": [
+        [
+          131,
+          110
+        ],
+        [
+          127,
+          108
+        ]
+      ]
+    },
+    "always_up": {
+      "accuracy": 0.49369747899159666,
+      "precision": 0.49369747899159666,
+      "recall": 1.0,
+      "f1": 0.6610407876230661,
+      "confusion_matrix": [
+        [
+          0,
+          241
+        ],
+        [
+          0,
+          235
+        ]
+      ]
+    },
+    "test_up_rate": 0.49369747899159666,
+    "train_up_rate": 0.5207349081364829,
+    "best_n_trees": 2,
+    "scale_pos_weight": 0.9273809523809524
+  },
+  "features": [
+    "RSI",
+    "MACD_norm",
+    "MACD_Signal_norm",
+    "MACD_Hist_norm",
+    "BB_PctB",
+    "BB_Width",
+    "Close_SMA20",
+    "Close_SMA50",
+    "SMA20_SMA50",
+    "EMA12_EMA26",
+    "Return",
+    "Ret_lag1",
+    "Ret_lag2",
+    "Ret_lag3",
+    "Ret_lag4",
+    "Ret_lag5",
+    "Ret_5d",
+    "Ret_10d",
+    "Volatility",
+    "Vol_change",
+    "Vol_ratio20",
+    "HL_range",
+    "OC_change"
+  ],
+  "feature_importance": [
+    {
+      "feature": "Ret_lag3",
+      "classifier": 0.1658630520105362,
+      "regressor": 0.033117957413196564
+    },
+    {
+      "feature": "Ret_5d",
+      "classifier": 0.1466793268918991,
+      "regressor": 0.06641191244125366
+    },
+    {
+      "feature": "Vol_change",
+      "classifier": 0.1267285943031311,
+      "regressor": 0.03370847553014755
+    },
+    {
+      "feature": "Ret_lag1",
+      "classifier": 0.12062768638134003,
+      "regressor": 0.038219280540943146
+    },
+    {
+      "feature": "Ret_lag5",
+      "classifier": 0.11564783751964569,
+      "regressor": 0.050771720707416534
+    },
+    {
+      "feature": "Volatility",
+      "classifier": 0.1131509393453598,
+      "regressor": 0.0560237318277359
+    },
+    {
+      "feature": "MACD_Signal_norm",
+      "classifier": 0.11080397665500641,
+      "regressor": 0.033312372863292694
+    },
+    {
+      "feature": "Vol_ratio20",
+      "classifier": 0.10049851983785629,
+      "regressor": 0.043818749487400055
+    },
+    {
+      "feature": "BB_Width",
+      "classifier": 0.0,
+      "regressor": 0.08081674575805664
+    },
+    {
+      "feature": "Close_SMA20",
+      "classifier": 0.0,
+      "regressor": 0.03683577850461006
+    },
+    {
+      "feature": "MACD_Hist_norm",
+      "classifier": 0.0,
+      "regressor": 0.04571586847305298
+    },
+    {
+      "feature": "MACD_norm",
+      "classifier": 0.0,
+      "regressor": 0.03231552615761757
+    },
+    {
+      "feature": "RSI",
+      "classifier": 0.0,
+      "regressor": 0.04719618707895279
+    },
+    {
+      "feature": "BB_PctB",
+      "classifier": 0.0,
+      "regressor": 0.03337431699037552
+    },
+    {
+      "feature": "Close_SMA50",
+      "classifier": 0.0,
+      "regressor": 0.058906782418489456
+    },
+    {
+      "feature": "Ret_lag4",
+      "classifier": 0.0,
+      "regressor": 0.03876419737935066
+    },
+    {
+      "feature": "Ret_lag2",
+      "classifier": 0.0,
+      "regressor": 0.027920233085751534
+    },
+    {
+      "feature": "EMA12_EMA26",
+      "classifier": 0.0,
+      "regressor": 0.037096813321113586
+    },
+    {
+      "feature": "Return",
+      "classifier": 0.0,
+      "regressor": 0.031044092029333115
+    },
+    {
+      "feature": "SMA20_SMA50",
+      "classifier": 0.0,
+      "regressor": 0.049416109919548035
+    },
+    {
+      "feature": "Ret_10d",
+      "classifier": 0.0,
+      "regressor": 0.029294045642018318
+    },
+    {
+      "feature": "HL_range",
+      "classifier": 0.0,
+      "regressor": 0.057696156203746796
+    },
+    {
+      "feature": "OC_change",
+      "classifier": 0.0,
+      "regressor": 0.038222938776016235
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "files": {
+    "AAPL": {
+      "ticker": "AAPL",
+      "kind": "stock",
+      "company": "Apple Inc.",
+      "exchange": "NasdaqGS",
+      "currency": "USD",
+      "file": "data/historical/AAPL.csv",
+      "provider": "Yahoo Finance (via the yfinance Python library)",
+      "retrieval_method": "yfinance.Ticker('AAPL').history(period='10y', interval='1d', auto_adjust=False); cleaned (duplicates removed, sorted, gaps forward-filled) and merged with any previously stored rows",
+      "date_range_start": "2016-12-15",
+      "date_range_end": "2026-12-15",
+      "rows": 2513,
+      "columns": [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Adj Close"
+      ],
+      "downloaded_at_utc": "2026-12-15 16:02:01 UTC",
+      "yfinance_version": "1.8.0"
+    },
+    "MSFT": {
+      "ticker": "MSFT",
+      "kind": "stock",
+      "company": "Microsoft Corporation",
+      "exchange": "NasdaqGS",
+      "currency": "USD",
+      "file": "data/historical/MSFT.csv",
+      "provider": "Yahoo Finance (via the yfinance Python library)",
+      "retrieval_method": "yfinance.Ticker('MSFT').history(period='10y', interval='1d', auto_adjust=False); cleaned (duplicates removed, sorted, gaps forward-filled) and merged with any previously stored rows",
+      "date_range_start": "2016-12-15",
+      "date_range_end": "2026-12-15",
+      "rows": 2513,
+      "columns": [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Adj Close"
+      ],
+      "downloaded_at_utc": "2026-12-15 16:02:02 UTC",
+      "yfinance_version": "1.8.0"
+    },
+    "TCS.NS": {
+      "ticker": "TCS.NS",
+      "kind": "stock",
+      "company": "Tata Consultancy Services Limited",
+      "exchange": "NSE",
+      "currency": "INR",
+      "file": "data/historical/TCS.NS.csv",
+      "provider": "Yahoo Finance (via the yfinance Python library)",
+      "retrieval_method": "yfinance.Ticker('TCS.NS').history(period='10y', interval='1d', auto_adjust=False); cleaned (duplicates removed, sorted, gaps forward-filled) and merged with any previously stored rows",
+      "date_range_start": "2016-12-15",
+      "date_range_end": "2026-12-15",
+      "rows": 2471,
+      "columns": [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Adj Close"
+      ],
+      "downloaded_at_utc": "2026-12-15 16:02:03 UTC",
+      "yfinance_version": "1.8.0"
+    },
+    "RELIANCE.NS": {
+      "ticker": "RELIANCE.NS",
+      "kind": "stock",
+      "company": "Reliance Industries Limited",
+      "exchange": "NSE",
+      "currency": "INR",
+      "file": "data/historical/RELIANCE.NS.csv",
+      "provider": "Yahoo Finance (via the yfinance Python library)",
+      "retrieval_method": "yfinance.Ticker('RELIANCE.NS').history(period='10y', interval='1d', auto_adjust=False); cleaned (duplicates removed, sorted, gaps forward-filled) and merged with any previously stored rows",
+      "date_range_start": "2016-12-15",
+      "date_range_end": "2026-12-15",
+      "rows": 2471,
+      "columns": [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Adj Close"
+      ],
+      "downloaded_at_utc": "2026-12-15 16:02:04 UTC",
+      "yfinance_version": "1.8.0"
+    },
+    "^GSPC": {
+      "ticker": "^GSPC",
+      "kind": "benchmark",
+      "company": "S&P 500",
+      "exchange": "SNP",
+      "currency": "USD",
+      "file": "data/historical/_GSPC.csv",
+      "provider": "Yahoo Finance (via the yfinance Python library)",
+      "retrieval_method": "yfinance.Ticker('^GSPC').history(period='10y', interval='1d', auto_adjust=False); cleaned (duplicates removed, sorted, gaps forward-filled) and merged with any previously stored rows",
+      "date_range_start": "2016-12-15",
+      "date_range_end": "2026-12-15",
+      "rows": 2513,
+      "columns": [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Adj Close"
+      ],
+      "downloaded_at_utc": "2026-12-15 16:02:05 UTC",
+      "yfinance_version": "1.8.0"
+    },
+    "^NSEI": {
+      "ticker": "^NSEI",
+      "kind": "benchmark",
+      "company": "NIFTY 50",
+      "exchange": "NSE",
+      "currency": "INR",
+      "file": "data/historical/_NSEI.csv",
+      "provider": "Yahoo Finance (via the yfinance Python library)",
+      "retrieval_method": "yfinance.Ticker('^NSEI').history(period='10y', interval='1d', auto_adjust=False); cleaned (duplicates removed, sorted, gaps forward-filled) and merged with any previously stored rows",
+      "date_range_start": "2016-12-15",
+      "date_range_end": "2026-12-15",
+      "rows": 2466,
+      "columns": [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume",
+        "Adj Close"
+      ],
+      "downloaded_at_utc": "2026-12-15 16:02:07 UTC",
+      "yfinance_version": "1.8.0"
+    }
+  },
+  "project": "StockVision AI",
+  "generated_at_utc": "2026-12-15 16:02:07 UTC",
+  "terms_of_use": "Data is retrieved from Yahoo Finance through the open-source `yfinance` library. Yahoo Finance data is intended for personal, non-commercial use only and is subject to Yahoo's Terms of Service (https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html). `yfinance` is not affiliated with or endorsed by Yahoo. For any commercial use or redistribution of market data, obtain a license from a licensed market-data provider.",
+  "news_sources": [
+    {
+      "name": "Yahoo Finance news (via yfinance `Ticker.news`)",
+      "usage": "Latest headlines per ticker for sentiment scoring (primary source).",
+      "terms": "Personal, non-commercial use; headlines are not redistributed in bulk."
+    },
+    {
+      "name": "Google News RSS (https://news.google.com/rss/search)",
+      "usage": "Fallback headline source when Yahoo returns no news.",
+      "terms": "Subject to Google News terms; used for headline text only, links to original publishers."
+    }
+  ],
+  "benchmarks": {
+    "^GSPC": "S&P 500 index - benchmark for US tickers (beta)",
+    "^NSEI": "NIFTY 50 index - benchmark for NSE (.NS) tickers (beta)"
+  }
+}

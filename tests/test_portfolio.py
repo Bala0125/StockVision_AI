@@ -57,15 +57,26 @@ def test_summary_math(db):
     t, tot = portfolio.portfolio_summary(db, price_fn=fixed_prices)
     a = t[t.ticker == "AAPL"].iloc[0]
     assert a["pl"] == pytest.approx(500) and a["return_pct"] == pytest.approx(33.3333, rel=1e-4)
-    assert tot["cost"] == pytest.approx(2400) and tot["value"] == pytest.approx(2700)
-    assert tot["pl"] == pytest.approx(300) and tot["return_pct"] == pytest.approx(12.5)
+    usd = tot["USD"]
+    assert usd["cost"] == pytest.approx(2400) and usd["value"] == pytest.approx(2700)
+    assert usd["pl"] == pytest.approx(300) and usd["return_pct"] == pytest.approx(12.5)
     assert t["allocation_pct"].sum() == pytest.approx(100)
     assert t[t.ticker == "ZZZZ"].iloc[0]["price_source"] == "unavailable"
 
 
+def test_currencies_never_mixed(db):
+    portfolio.add_holding("AAPL", 1, 100, db_path=db)
+    portfolio.add_holding("NEWCO.NS", 1, 1000, db_path=db)
+    prices = lambda t: (200.0, "live") if t == "AAPL" else (1500.0, "live")  # noqa: E731
+    t, tot = portfolio.portfolio_summary(db, price_fn=prices)
+    assert set(tot) == {"USD", "INR"}
+    assert tot["USD"]["value"] == pytest.approx(200) and tot["INR"]["value"] == pytest.approx(1500)
+    assert list(t["allocation_pct"]) == [pytest.approx(100), pytest.approx(100)]
+
+
 def test_empty_summary(db):
     t, tot = portfolio.portfolio_summary(db, price_fn=fixed_prices)
-    assert t.empty and tot["value"] == 0
+    assert t.empty and tot == {}
 
 
 def fake_result(as_of="2025-01-02", last=100.0, pred=101.0, direction="UP"):

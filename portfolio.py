@@ -165,37 +165,55 @@ def current_price(ticker: str) -> tuple[float | None, str]:
     return None, "unavailable"
 
 
+def currency_for(ticker: str) -> str:
+    """Trading currency of a ticker: from the data manifest, else by exchange suffix."""
+    try:
+        cur = data_mod._load_manifest().get("files", {}).get(ticker, {}).get("currency")
+        if cur:
+            return str(cur).upper()
+    except Exception:
+        pass
+    t = ticker.upper()
+    if t.endswith((".NS", ".BO")):
+        return "INR"
+    if t.endswith(".L"):
+        return "GBP"
+    return "USD"
+
+
 def portfolio_summary(
     db_path: str | Path | None = None,
     price_fn: Callable[[str], tuple[float | None, str]] | None = None,
-) -> tuple[pd.DataFrame, dict[str, float]]:
-    """Valuation table and totals.
+) -> tuple[pd.DataFrame, dict[str, dict[str, float]]]:
+    """Valuation table and totals per currency.
 
-    Returns ``(table, totals)``. The table has: id, ticker, quantity, buy_price, buy_date,
-    current_price, price_source, cost, value, pl, return_pct, allocation_pct.
-    Holdings whose price is unavailable are valued at cost (and flagged).
+    Returns ``(table, totals)``. The table has: id, ticker, currency, quantity, buy_price,
+    buy_date, current_price, price_source, cost, value, pl, return_pct, allocation_pct
+    (share of the value held in the same currency). ``totals`` maps each currency to
+    ``{cost, value, pl, return_pct}``; amounts in different currencies are never added.
+    Holdings whose price is unavailable are valued at cost (``price_source='unavailable'``).
     """
     price_fn = price_fn or current_price
     h = list_holdings(db_path)
     if h.empty:
-        cols = ["id", "ticker", "quantity", "buy_price", "buy_date", "current_price", "price_source",
+        cols = ["id", "ticker", "currency", "quantity", "buy_price", "buy_date", "current_price", "price_source",
                 "cost", "value", "pl", "return_pct", "allocation_pct"]
-        return pd.DataFrame(columns=cols), {"cost": 0.0, "value": 0.0, "pl": 0.0, "return_pct": 0.0}
+        return pd.DataFrame(columns=cols), {}
     prices = {t: price_fn(t) for t in h["ticker"].unique()}
+    h.insert(2, "currency", [currency_for(t) for t in h["ticker"]])
     h["current_price"] = [prices[t][0] if prices[t][0] is not None else bp for t, bp in zip(h["ticker"], h["buy_price"])]
     h["price_source"] = [prices[t][1] for t in h["ticker"]]
     h["cost"] = h["quantity"] * h["buy_price"]
     h["value"] = h["quantity"] * h["current_price"]
     h["pl"] = h["value"] - h["cost"]
     h["return_pct"] = h["pl"] / h["cost"] * 100
-    total_value = float(h["value"].sum())
-    h["allocation_pct"] = h["value"] / total_value * 100 if total_value > 0 else 0.0
-    totals = {
-        "cost": float(h["cost"].sum()),
-        "value": total_value,
-        "pl": float(h["pl"].sum()),
-    }
-    totals["return_pct"] = totals["pl"] / totals["cost"] * 100 if totals["cost"] else 0.0
+    cur_value = h.groupby("currency")["value"].transform("sum")
+    h["allocation_pct"] = (h["value"] / cur_value * 100).where(cur_value > 0, 0.0)
+    totals: dict[str, dict[str, float]] = {}
+    for cur, g in h.groupby("currency"):
+        cost, value = float(g["cost"].sum()), float(g["value"].sum())
+        totals[str(cur)] = {"cost": cost, "value": value, "pl": value - cost,
+                            "return_pct": (value - cost) / cost * 100 if cost else 0.0}
     return h, totals
 
 

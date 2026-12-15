@@ -229,7 +229,7 @@ def render_analysis(r: dict[str, Any]) -> None:
                      help="FLAT when the model's probability of a rise is within 2 points of 50%.")
         m2[2].metric("Previous close", fmt_money(prev, sym))
         m2[3].metric("Last data", pd.Timestamp(pred["as_of"]).strftime("%d %b %Y"))
-        src = {"download": "Downloaded", "stored": "Cached < 12 h", "stored_fallback": "Stored (offline)"}
+        src = {"download": "Downloaded", "stored": "Cached", "stored_fallback": "Offline copy"}
         m2[4].metric("Price history", src.get(r["data_source"], "Stored"),
                      help="Downloaded now from Yahoo Finance, re-used from a download made in the last 12 hours, "
                           "or read from data/historical because Yahoo could not be reached.")
@@ -471,15 +471,18 @@ with tabs[2]:
     if table.empty:
         st.info("Your portfolio is empty. Add a holding above to track value, profit/loss and allocation.")
     else:
-        t = st.columns(4)
-        t[0].metric("Total cost", f"{totals['cost']:,.2f}")
-        t[1].metric("Current value", f"{totals['value']:,.2f}")
-        t[2].metric("Profit / loss", f"{totals['pl']:+,.2f}", f"{totals['return_pct']:+.2f}%")
-        t[3].metric("Holdings", f"{len(table)}")
-        st.caption("Totals add values in each holding's own currency (no FX conversion). "
-                   "Prices are live quotes when available, otherwise the last stored close.")
+        for cur, tot in totals.items():
+            csym = currency_symbol(cur)
+            t = st.columns(4)
+            t[0].metric(f"Total cost ({cur})", f"{csym}{tot['cost']:,.2f}")
+            t[1].metric(f"Current value ({cur})", f"{csym}{tot['value']:,.2f}")
+            sign = "+" if tot["pl"] >= 0 else "−"
+            t[2].metric(f"Profit / loss ({cur})", f"{sign}{csym}{abs(tot['pl']):,.2f}", f"{tot['return_pct']:+.2f}%")
+            t[3].metric(f"Holdings ({cur})", f"{int((table['currency'] == cur).sum())}")
+        st.caption("Totals are shown per currency (no FX conversion). Prices are live quotes when available, "
+                   "otherwise the last stored close.")
         show = table.rename(columns={
-            "id": "ID", "ticker": "Ticker", "quantity": "Qty", "buy_price": "Buy price", "buy_date": "Buy date",
+            "id": "ID", "ticker": "Ticker", "currency": "Currency", "quantity": "Qty", "buy_price": "Buy price", "buy_date": "Buy date",
             "current_price": "Current price", "price_source": "Price source", "cost": "Cost", "value": "Value",
             "pl": "P/L", "return_pct": "Return %", "allocation_pct": "Allocation %"})
 
@@ -492,15 +495,17 @@ with tabs[2]:
             .map(_pl_color, subset=["P/L", "Return %"]),
             hide_index=True, width="stretch",
         )
-        alloc = table.groupby("ticker", as_index=False)["value"].sum().sort_values("value")
-        alloc["pct"] = alloc["value"] / alloc["value"].sum() * 100
-        fig = go.Figure(go.Bar(x=alloc["pct"], y=alloc["ticker"], orientation="h",
+        alloc = table.groupby(["currency", "ticker"], as_index=False)["value"].sum()
+        alloc["pct"] = alloc["value"] / alloc.groupby("currency")["value"].transform("sum") * 100
+        alloc = alloc.sort_values(["currency", "pct"], ascending=[False, True])
+        alloc["label"] = alloc["ticker"] + " (" + alloc["currency"] + ")"
+        fig = go.Figure(go.Bar(x=alloc["pct"], y=alloc["label"], orientation="h",
                                marker=dict(color=BLUE, cornerradius=4),
                                text=[f"{p:.1f}%" for p in alloc["pct"]], textposition="outside",
-                               hovertemplate="%{y}: %{x:.1f}% of portfolio value<extra></extra>"))
-        style_fig(fig, 120 + 45 * len(alloc), "Allocation by current value")
+                               hovertemplate="%{y}: %{x:.1f}% of the value held in this currency<extra></extra>"))
+        style_fig(fig, 120 + 45 * len(alloc), "Allocation by current value (within each currency)")
         fig.update_layout(hovermode="closest")
-        fig.update_xaxes(range=[0, max(100, alloc["pct"].max() * 1.15)], ticksuffix="%")
+        fig.update_xaxes(range=[0, 115], ticksuffix="%")
         st.plotly_chart(fig, width="stretch")
 
         r1, r2 = st.columns([1, 3])

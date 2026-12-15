@@ -92,3 +92,13 @@ BUY_THRESHOLD: float = 0.15    # score >= this -> BUY
 SELL_THRESHOLD: float = -0.15  # score <= this -> SELL
 
 DISCLAIMER: str = "For educational purposes only. Not financial advice."
+
+# Risk level -> factor score (high risk lowers the overall score)
+RISK_SCORES: dict[str, float] = {"Low": 0.5, "Medium": 0.0, "High": -0.8}
+# Scaling used to turn raw values into [-1, 1] factor scores
+MODEL_PROB_SCALE: float = 0.10     # P(up) of 0.60 -> +1, 0.40 -> -1
+MODEL_CHANGE_SCALE_PCT: float = 1.0  # predicted move of +1% -> +1
+SENTIMENT_SCALE: float = 0.30      # average VADER score of +0.30 -> +1
+SENTIMENT_FULL_COUNT: int = 5      # fewer headlines -> proportionally weaker sentiment score
+RSI_OVERSOLD: float = 30.0
+RSI_OVERBOUGHT: float = 70.0

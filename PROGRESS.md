@@ -7,7 +7,7 @@
 - [x] Phase 2 – data.py + indicators.py (+ stored CSVs, DATA_SOURCES.md, manifest)
 - [x] Phase 3 – model.py (XGBoost, chronological split, baselines)
 - [x] Phase 4 – sentiment.py + risk.py
-- [ ] Phase 5 – engine.py (multi-factor decision engine)
+- [x] Phase 5 – engine.py (multi-factor decision engine)
 - [ ] Phase 6 – portfolio.py + analysis history (SQLite)
 - [ ] Phase 7 – app.py (Streamlit, 5 tabs)
 - [ ] Phase 8 – launchers + end-to-end testing
@@ -60,3 +60,11 @@
   headlines (e.g. "Apple Loses at the Supreme Court..." scored Positive). This is a documented limitation.
 - **Risk level** = the more conservative (higher) of the volatility level and the drawdown level,
   over the last 252 trading days. Beta uses the stored/downloaded benchmark over the same window.
+- **Engine scoring** (all constants in `config.py`): model = 1/2 x scaled P(up) + 1/2 x scaled
+  predicted % change; technical = mean of RSI (mean-reversion: 30 -> +1, 70 -> -1), MACD
+  (above/below signal, rising/falling histogram), Bollinger %B (lower band +1, upper band -1)
+  and SMA trend; sentiment = average VADER / 0.30, damped when fewer than 5 headlines;
+  risk Low +0.5 / Medium 0 / High -0.8. Weights 0.35/0.30/0.20/0.15, BUY >= +0.15, SELL <= -0.15.
+  Confidence = 1/2 distance past the threshold + 1/2 weighted share of factors that agree.
+  These are design choices; the engine has not been backtested (documented as a limitation).
+- `pipeline.py` added: one `run_analysis()` used by the app, the CLI and the tests.

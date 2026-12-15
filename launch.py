@@ -34,7 +34,7 @@ def open_when_ready(url: str, timeout: float = 120.0) -> None:
         try:
             with urllib.request.urlopen(url + "/_stcore/health", timeout=2) as r:
                 if r.status == 200:
-                    print(f"\n  StockVision AI is running at {url}\n  (close this window or press Ctrl+C to stop)\n")
+                    print(f"\n  StockVision AI is running at {url}\n  (close this window or press Ctrl+C to stop)\n", flush=True)
                     if not os.environ.get("STOCKVISION_NO_BROWSER"):
                         webbrowser.open(url)
                     return
@@ -51,7 +51,7 @@ def main() -> int:
         "--server.headless", "true", "--server.port", str(port),
         "--browser.gatherUsageStats", "false",
     ]
-    print("Starting StockVision AI ... (first start can take ~20 seconds)")
+    print("Starting StockVision AI ... (first start can take ~20 seconds)", flush=True)
     threading.Thread(target=open_when_ready, args=(url,), daemon=True).start()
     proc = subprocess.Popen(cmd, cwd=str(ROOT))
     try:

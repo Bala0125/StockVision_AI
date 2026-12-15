@@ -8,7 +8,7 @@
 - [x] Phase 3 – model.py (XGBoost, chronological split, baselines)
 - [x] Phase 4 – sentiment.py + risk.py
 - [x] Phase 5 – engine.py (multi-factor decision engine)
-- [ ] Phase 6 – portfolio.py + analysis history (SQLite)
+- [x] Phase 6 – portfolio.py + analysis history (SQLite)
 - [ ] Phase 7 – app.py (Streamlit, 5 tabs)
 - [ ] Phase 8 – launchers + end-to-end testing
 
@@ -68,3 +68,9 @@
   Confidence = 1/2 distance past the threshold + 1/2 weighted share of factors that agree.
   These are design choices; the engine has not been backtested (documented as a limitation).
 - `pipeline.py` added: one `run_analysis()` used by the app, the CLI and the tests.
+- **History check** (`update_actuals`): an analysis made on day *t* (its last close) is checked
+  against the first *completed* trading day after *t*: actual close, whether the direction call
+  was right, and the absolute % error of the predicted price.
+- First real end-to-end run (2026-12-15): AAPL, MSFT, TCS.NS and RELIANCE.NS all HOLD (scores
+  +0.02 to +0.13), and INVALIDXYZ gave the friendly "No data found" error. Those 4 analyses are the first
+  rows of `analysis_history`.

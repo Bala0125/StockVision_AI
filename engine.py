@@ -201,7 +201,7 @@ def decide(
     reasons = [m_r, f"Technical picture is {tech_word} overall (score {t_s:+.2f}):", *[f"  - {r}" for r in t_rs], s_r, r_r]
     summary_bits = {
         "model": "Predicted trend is " + _tone(m_s, "positive", "negative", "flat") + ".",
-        "rsi": "RSI shows a " + ("favorable" if t_sub["rsi"] > 0.1 else "unfavorable" if t_sub["rsi"] < -0.1 else "neutral") + " condition.",
+        "rsi": "RSI shows " + ("a favorable" if t_sub["rsi"] > 0.1 else "an unfavorable" if t_sub["rsi"] < -0.1 else "a neutral") + " condition.",
         "macd": "MACD indicates " + ("positive" if t_sub["macd"] > 0 else "negative") + " momentum.",
         "sent": f"News sentiment is {str(sentiment.get('overall', 'Neutral')).lower()}.",
         "risk": "Risk is " + {"Low": "low", "Medium": "moderate", "High": "high"}.get(risk.get("level", "Medium"), "moderate") + ".",

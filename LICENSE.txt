@@ -1,0 +1,66 @@
+================================================================================
+ !!! DRAFT – SELLER MUST REVIEW BEFORE USE !!!
+ This license text is a simple template written by an AI assistant. It is NOT
+ legal advice. Replace every [PLACEHOLDER], and have it reviewed by a qualified
+ lawyer for your jurisdiction before selling. Delete this box when done.
+================================================================================
+
+STOCKVISION AI – SOURCE CODE LICENSE AGREEMENT
+
+Copyright (c) 2026 [SELLER NAME / COMPANY]. All rights reserved.
+
+This agreement is between [SELLER NAME / COMPANY] ("Licensor") and the person or
+organisation that purchased a copy of StockVision AI ("Licensee").
+
+1. GRANT OF LICENSE
+   On payment of the purchase price, Licensor grants Licensee a perpetual,
+   worldwide, non-exclusive, non-transferable license to:
+   (a) use, copy and modify the StockVision AI source code, documentation and
+       bundled files (the "Software");
+   (b) use the Software, original or modified, for personal, educational or
+       commercial purposes, including inside products or services Licensee
+       offers to its own customers.
+
+2. RESTRICTIONS
+   Licensee may NOT:
+   (a) resell, sublicense or redistribute the Software, or any substantial part of
+       its source code, as a stand-alone source-code product or template;
+   (b) remove or alter this license or the copyright notices in the source files;
+   (c) claim to be the original author of the Software.
+
+3. THIRD-PARTY COMPONENTS AND DATA
+   (a) The Software depends on open-source libraries (listed in requirements.txt)
+       that are licensed by their own authors under their own licenses (e.g. BSD,
+       MIT, Apache-2.0). Those licenses continue to apply to those libraries.
+   (b) The bundled market data and news are retrieved from Yahoo Finance (via the
+       yfinance library) and Google News RSS. They are NOT licensed by Licensor
+       and are provided for personal, non-commercial use only, subject to the
+       providers' terms of service. For commercial use Licensee must obtain its own
+       license from a licensed market-data provider and comply with all news
+       providers' terms. See data/DATA_SOURCES.md.
+
+4. NO FINANCIAL ADVICE
+   The Software is an educational decision-support tool. Its signals, predictions
+   and explanations are NOT investment, financial, legal or tax advice. Licensee
+   is solely responsible for any decisions made using the Software and for any
+   disclaimers required when offering it to others.
+
+5. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE, ACCURACY OF DATA OR PREDICTIONS, AND NON-INFRINGEMENT.
+
+6. LIMITATION OF LIABILITY
+   IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, TRADING OR
+   INVESTMENT LOSSES, OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE
+   SOFTWARE OR ITS USE. LICENSOR'S TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT
+   PAID FOR THE SOFTWARE.
+
+7. TERMINATION
+   This license terminates automatically if Licensee breaches it. On termination
+   Licensee must stop using and destroy all copies of the Software.
+
+8. GOVERNING LAW
+   This agreement is governed by the laws of [JURISDICTION].
+
+Contact: [SELLER EMAIL / WEBSITE]

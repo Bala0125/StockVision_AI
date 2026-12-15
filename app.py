@@ -550,8 +550,9 @@ with tabs[3]:
                      "abs_error_pct", "risk", "sentiment"]].copy()
         view["direction_correct"] = view["direction_correct"].map({1: "✅ yes", 0: "❌ no"}).fillna("⏳ pending")
         view["actual_date"] = view["actual_date"].fillna("–")
-        for col in ("actual_price", "abs_error_pct"):
-            view[col] = pd.to_numeric(view[col], errors="coerce")
+        # Pre-format as text: Streamlit shows numeric NaN as "None" even with a Styler na_rep.
+        for col, fmt in (("actual_price", "{:,.2f}"), ("abs_error_pct", "{:.2f}")):
+            view[col] = [fmt.format(v) if pd.notna(v) else "–" for v in pd.to_numeric(view[col], errors="coerce")]
         st.dataframe(
             view.rename(columns={
                 "analyzed_at": "Analyzed at", "ticker": "Ticker", "as_of_date": "Data as of", "signal": "Signal",
@@ -559,8 +560,7 @@ with tabs[3]:
                 "predicted_direction": "Pred. dir.", "actual_date": "Actual date", "actual_price": "Actual",
                 "direction_correct": "Direction right?", "abs_error_pct": "Abs error %", "risk": "Risk",
                 "sentiment": "Sentiment"}).style.format(
-                {"Score": "{:+.3f}", "Close then": "{:,.2f}", "Predicted": "{:,.2f}", "Actual": "{:,.2f}",
-                 "Abs error %": "{:.2f}"}, na_rep="–"),
+                {"Score": "{:+.3f}", "Close then": "{:,.2f}", "Predicted": "{:,.2f}"}, na_rep="–"),
             hide_index=True, width="stretch",
         )
         if len(done):

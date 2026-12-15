@@ -6,7 +6,7 @@
 - [x] Phase 1 – Setup (folders, venv, pinned deps, git, this file)
 - [x] Phase 2 – data.py + indicators.py (+ stored CSVs, DATA_SOURCES.md, manifest)
 - [x] Phase 3 – model.py (XGBoost, chronological split, baselines)
-- [ ] Phase 4 – sentiment.py + risk.py
+- [x] Phase 4 – sentiment.py + risk.py
 - [ ] Phase 5 – engine.py (multi-factor decision engine)
 - [ ] Phase 6 – portfolio.py + analysis history (SQLite)
 - [ ] Phase 7 – app.py (Streamlit, 5 tabs)
@@ -53,3 +53,10 @@
   good as the naive baselines, not better. Next-day direction accuracy is 46-50% (always-up
   44-51%); price MAE is within ~1% of the naive baseline. See `models/*_metrics.json`.
   The product therefore presents the ML factor as one weak input among four, not as a forecast.
+- **News**: Yahoo (yfinance) returns about 10 items, so the list is topped up to 15 from
+  Google News RSS (also the full fallback). Yahoo tags loosely related stories with a
+  ticker (e.g. a Best Buy article tagged TCS.NS), so headlines whose title names the company
+  are ranked first. VADER is a general-purpose lexicon and sometimes mislabels finance
+  headlines (e.g. "Apple Loses at the Supreme Court..." scored Positive). This is a documented limitation.
+- **Risk level** = the more conservative (higher) of the volatility level and the drawdown level,
+  over the last 252 trading days. Beta uses the stored/downloaded benchmark over the same window.

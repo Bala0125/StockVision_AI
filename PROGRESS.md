@@ -9,7 +9,7 @@
 - [x] Phase 4 – sentiment.py + risk.py
 - [x] Phase 5 – engine.py (multi-factor decision engine)
 - [x] Phase 6 – portfolio.py + analysis history (SQLite)
-- [ ] Phase 7 – app.py (Streamlit, 5 tabs)
+- [x] Phase 7 – app.py (Streamlit, 5 tabs)
 - [ ] Phase 8 – launchers + end-to-end testing
 
 ### Part B – Deliverables
@@ -74,3 +74,13 @@
 - First real end-to-end run (2026-12-15): AAPL, MSFT, TCS.NS and RELIANCE.NS all HOLD (scores
   +0.02 to +0.13), and INVALIDXYZ gave the friendly "No data found" error. Those 4 analyses are the first
   rows of `analysis_history`.
+- **App UI checks**: `tools/screenshots.py` drives the running app with Playwright, clicks every tab
+  for each ticker, fails if Streamlit shows an exception, and checks an invalid ticker gets a
+  friendly message. Bugs found and fixed this way: truncated metric values, flat nested reasons,
+  misleading "UP" at P(up)=50.0% (now "FLAT" within +/-2 points), a stale Model-tab selection,
+  typed ticker lost on rerun (widget now keyed; quick picks use callbacks), "None" in History.
+- **Google News** sometimes answers HTTP 429. The app now retries with a second query
+  (the ticker symbol) after 1 s. If both fail, sentiment uses the Yahoo headlines only.
+- **Demo database**: `tools/seed_demo.py` resets the DB to 4 demo holdings bought on 2025-01-02
+  at the real stored closing prices (P/L shown is genuine) plus one real analysis per sample.
+- Theme lives in `.streamlit/config.toml` (blue primary, light, usage stats off, toolbar "viewer").

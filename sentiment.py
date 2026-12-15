@@ -8,6 +8,7 @@ The public function :func:`analyze_sentiment` never raises.
 from __future__ import annotations
 
 import logging
+import time
 import urllib.parse
 from datetime import datetime, timezone
 from typing import Any
@@ -126,19 +127,22 @@ def get_news(ticker: str, n: int = config.NEWS_COUNT, company: str | None = None
     except Exception as exc:
         logger.info("Yahoo news failed for %s: %s", ticker, exc)
     if len(items) < n:  # fallback / top-up from Google News RSS
-        try:
-            base = ticker.split(".")[0]
-            query = f"{company} stock" if company and company != ticker else f"{base} stock"
-            seen = {i["title"].lower() for i in items}
-            extra = [
-                g for g in _google_news(query, n, india=ticker.upper().endswith((".NS", ".BO")))
-                if g["title"].lower() not in seen
-            ]
-            if extra:
-                items = items + extra[: n - len(items)]
-                sources.append("Google News RSS")
-        except Exception as exc:
-            logger.info("Google News failed for %s: %s", ticker, exc)
+        base = ticker.split(".")[0]
+        queries = [f"{company} stock"] if company and company != ticker else []
+        queries.append(f"{base} stock")
+        india = ticker.upper().endswith((".NS", ".BO"))
+        for attempt, query in enumerate(queries):
+            try:
+                if attempt:
+                    time.sleep(1.0)  # Google News occasionally rate-limits (HTTP 429)
+                seen = {i["title"].lower() for i in items}
+                extra = [g for g in _google_news(query, n, india=india) if g["title"].lower() not in seen]
+                if extra:
+                    items = items + extra[: n - len(items)]
+                    sources.append("Google News RSS")
+                break
+            except Exception as exc:
+                logger.info("Google News failed for %s (%s): %s", ticker, query, exc)
     return items, (" + ".join(sources) if sources else "none")
 
 

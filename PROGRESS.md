@@ -14,7 +14,7 @@
 
 ### Part B – Deliverables
 - [x] Phase 9 – README, USER_GUIDE, LICENSE, screenshots, PDF report, PPTX deck
-- [ ] Phase 10 – zip packaging + fresh-install test
+- [x] Phase 10 – zip packaging + fresh-install test
 
 ## Decisions log
 - **Python**: developed and tested on Python 3.12.10 (Windows 11). Code targets 3.10+.
@@ -120,3 +120,14 @@
   - `LICENSE.txt` is a clearly marked DRAFT with [PLACEHOLDERS] for the seller.
 - Found and fixed during Phase 9: portfolio totals added USD and INR together. Totals and allocation
   are now per currency.
+- **Phase 10: packaging and fresh-install test (2026-12-15)**
+  - `tools/make_zip.py` builds `StockVision_AI_Project.zip` (84 files, 6.3 MB, top folder `StockVision_AI/`,
+    no venv/.git/caches; run.sh keeps its executable bit).
+  - Fresh install #1: unzipped to a new empty folder on drive C: (the project lives on D:), followed only
+    the README's Windows step (`run.bat`). It created a new venv, installed all pinned packages from PyPI and
+    the app answered `/_stcore/health`. pytest in the fresh venv: 75 passed. Playwright UI check (MSFT,
+    RELIANCE.NS): no exceptions. The copy wrote to its own `database/` (relative paths confirmed).
+  - Fixed: the launcher's "is running at" message was not flushed when output is piped.
+  - Fresh install #2 with the rebuilt zip, in another new folder: run.bat installed, started, printed the URL;
+    pytest 75 passed; UI check passed; a second launch skipped the install step as designed.
+  - Not tested: run.sh on a real macOS/Linux machine with Python (no such machine available).

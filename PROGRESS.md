@@ -10,7 +10,7 @@
 - [x] Phase 5 – engine.py (multi-factor decision engine)
 - [x] Phase 6 – portfolio.py + analysis history (SQLite)
 - [x] Phase 7 – app.py (Streamlit, 5 tabs)
-- [ ] Phase 8 – launchers + end-to-end testing
+- [x] Phase 8 – launchers + end-to-end testing
 
 ### Part B – Deliverables
 - [ ] Phase 9 – README, USER_GUIDE, LICENSE, screenshots, PDF report, PPTX deck
@@ -84,3 +84,23 @@
 - **Demo database**: `tools/seed_demo.py` resets the DB to 4 demo holdings bought on 2025-01-02
   at the real stored closing prices (P/L shown is genuine) plus one real analysis per sample.
 - Theme lives in `.streamlit/config.toml` (blue primary, light, usage stats off, toolbar "viewer").
+- **Launchers**: `run.bat` / `run.sh` check for Python 3.10+ (with a helpful message if it is missing),
+  create `venv/` on first run, reinstall requirements only when `requirements.txt` changes (copy kept
+  in `venv/.requirements_installed`), then call `launch.py`, which picks a free port from 8501,
+  starts Streamlit headless (avoiding Streamlit's first-run e-mail prompt) and opens the browser
+  once `/_stcore/health` answers.
+- **Phase 8 verification (2026-12-15)**:
+  - `run.bat` really run: installed requirements, app healthy on :8501.
+  - `run.sh` syntax-checked and run on Arch Linux (WSL) with no Python: it printed the install
+    help and hit `exit 1`. The happy path of run.sh was NOT run on a real Mac/Linux box with Python
+    (no such machine available; WSL distro lacks Python, and installing it there would modify the
+    user's system).
+  - Pipeline on AAPL, MSFT, TCS.NS, RELIANCE.NS: all HOLD. INVALIDXYZ: friendly error.
+  - Offline (proxy to a dead port, cache bypassed): MSFT and RELIANCE.NS served from stored CSVs with
+    notice, news Neutral with note, beta from stored benchmark. Unknown ticker offline: "could not
+    reach Yahoo" error.
+  - New ticker INFY.NS auto-trained on first use in ~6 s (artifacts removed afterwards so the package
+    ships only the 4 documented samples).
+  - `tests/test_app.py` runs the real app.py headless with Streamlit AppTest (network mocked off,
+    DB copied to a temp file): loads, 5 tabs, disclaimer, invalid ticker message, analysis saved.
+  - pytest: 74 passed.

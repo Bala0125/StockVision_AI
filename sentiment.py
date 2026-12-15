@@ -181,7 +181,9 @@ def analyze_sentiment(
             headlines, source = get_news(ticker, n, company)
         res = summarize(headlines)
         res["source"] = source
-        res["note"] = "" if headlines else "No recent news found; sentiment treated as Neutral."
+        res["note"] = "" if headlines else (
+            "No recent news could be retrieved (no internet connection or no coverage); sentiment treated as Neutral."
+        )
         return res
     except Exception as exc:  # absolutely never crash the app
         logger.warning("Sentiment analysis failed for %s: %s", ticker, exc)

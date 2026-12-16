@@ -131,3 +131,47 @@
   - Fresh install #2 with the rebuilt zip, in another new folder: run.bat installed, started, printed the URL;
     pytest 75 passed; UI check passed; a second launch skipped the install step as designed.
   - Not tested: run.sh on a real macOS/Linux machine with Python (no such machine available).
+
+## Update 2026-12-15: product polish
+- Removed the "For educational purposes only. Not financial advice." banner, sidebar text and footer from the
+  app, README, USER_GUIDE, LICENSE and CLI output. `config.DISCLAIMER` is replaced by `config.DATA_NOTE`
+  ("Market data by Yahoo Finance; quotes may be delayed."). The honest Limitations section in About stays.
+- **Search by company name**: `data.search_stocks()` / `data.resolve_symbol()` use Yahoo Finance search
+  (`yf.Search`). Equities, ETFs and indices only; Yahoo's ranking is kept, so "TCS" gives TCS.NS and
+  "hdfc bank" gives HDFCBANK.NS. Inputs with an exchange suffix, or stocks already stored, skip the search.
+  Offline, ticker-like input is used as typed. Other matches are shown as sidebar buttons.
+- **New 📋 Stock List tab** (now 6 tabs): analyze up to `MAX_LIST_SIZE` (15) names or tickers at once and get a
+  ranked table (by score) with signal colours, BUY/HOLD/SELL counts, CSV download and "open in Analysis tab".
+  Failures are listed per stock and never stop the rest of the list.
+- `KARTHIKA.md`: step-by-step explanation of how the software works, for non-technical readers.
+- Verified: pytest 79 passed (new tests for name resolution, unknown name, list tab). Live run: apple → AAPL,
+  TCS → TCS.NS, hdfc bank → HDFCBANK.NS, tata motors → TMPV.NS; "tesla" auto-trained a TSLA model and returned HOLD
+  (test artefacts removed afterwards).
+- Not regenerated: the PDF report, PPTX deck and screenshots still show the old 5-tab UI and disclaimer text.
+  Rebuild with `tools/screenshots.py`, `tools/build_report.py`, `tools/build_presentation.py`.
+
+## Phase 9c: Literature folder (2026-12-15)
+- Created `literature/` with `papers/README.txt` (required PDF file names P1–P5), `REFERENCES.md` (IEEE-style list +
+  per-paper details), `references.bib` and `LITERATURE_SURVEY.md` (comparison table template).
+- P1 (Rosati et al., IEEE Access 2020) has full details as provided by the user; still to be checked against the PDF.
+  P2: authors and DOI marked [VERIFY]. P3–P5: only title and link known; everything else marked [VERIFY].
+- No paper content was written: every survey cell is "TO FILL after reading the PDF". PDFs were not downloaded.
+- Pending: once the details are verified, put the references in the IEEE paper, report (`tools/build_report.py`)
+  and deck (`tools/build_presentation.py`) and rebuild them.
+
+## Update 2026-12-15: analyze everything (Stock List)
+- `universe.py`: 26 ready-made lists, all downloaded from primary sources (none typed by hand): NSE index CSVs
+  (NIFTY 50/Next 50/100/Midcap 100/150/Smallcap 100/250/500 and 9 sector indices), NSE `EQUITY_L.csv` (series EQ,
+  2,444 stocks), Wikipedia S&P 500 table (503; BRK.B -> BRK-B), Yahoo screeners (most active, gainers, losers,
+  undervalued large caps, growth tech), plus local stocks and portfolio. Cached in `data/universes/`
+  (24 h / 1 h for screeners); a stale cached copy is used with a notice if a download fails.
+- `pipeline.analyze_many()`: 4 parallel workers (`config.LIST_WORKERS`), one failure never stops the run, the
+  benchmarks are pre-fetched, queued work is cancelled when the user stops. `data.py` now serialises CSV and
+  manifest writes with a lock and writes them atomically.
+- List limit raised from 15 to `MAX_LIST_SIZE` = 3,000. New UI: list picker, sector filter, time estimate,
+  progress with time left, Stop button, filters (signal / risk / min confidence), extra columns (P(up), RSI, sector).
+- Measured live: NIFTY IT 10 stocks in 10 s; NIFTY 50 (44 new models, with news) in 36 s, 50/50 succeeded,
+  manifest valid afterwards; repeat run without news 6 s; NIFTY Bank via the app UI: 14/14.
+- pytest: 84 passed (new `tests/test_universe.py` + list tests in `test_app.py`).
+- The NIFTY 50 / NIFTY IT / NIFTY Bank test runs left their CSVs and models in `data/historical/` and `models/`
+  (kept: they make the next run faster). The zip built by `tools/make_zip.py` will now be larger.

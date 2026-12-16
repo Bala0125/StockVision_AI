@@ -2,7 +2,7 @@
 
 **AI-Powered Stock Market Analytics and Decision Support System**
 
-Type a ticker (AAPL, MSFT, TCS.NS, RELIANCE.NS, ...) and StockVision AI returns a **BUY / HOLD / SELL**
+Type a company name (Apple, Infosys, HDFC Bank, ...) or a ticker (AAPL, TCS.NS, ...), or a whole list of them, and StockVision AI returns a **BUY / HOLD / SELL**
 signal with a plain-English explanation of *why*. Four independent factors feed it:
 
 1. an **XGBoost** model (next-day price and probability of a rise),
@@ -14,9 +14,6 @@ signal with a plain-English explanation of *why*. Four independent factors feed 
 > *"Recommendation: HOLD. Predicted trend is flat. RSI shows a favorable condition. MACD indicates
 > negative momentum. News sentiment is neutral. Risk is moderate."*
 
-> ⚠️ **For educational purposes only. Not financial advice.** StockVision AI output is not investment
-> advice. Signals come from a statistical model and simple rules and can be wrong.
-
 ---
 
 ## Features
@@ -24,11 +21,12 @@ signal with a plain-English explanation of *why*. Four independent factors feed 
 | Area | What you get |
 |---|---|
 | Analysis | Live/stored price details, predicted next close and trend, candlestick chart with Bollinger Bands and SMA 20/50, RSI and MACD charts, news with sentiment badges, risk badge, large signal card with per-factor reasons and a factor-contribution chart |
-| Model Performance | Test-set MAE, RMSE, R², accuracy, precision, recall, F1, confusion matrix, feature importance, actual vs predicted chart, comparison with naive baselines |
+| Stock List | Analyze whole lists in parallel: 26 ready-made lists (NIFTY 50 … NIFTY 500, sector indices, all ~2,400 NSE stocks, S&P 500, live US screeners, your portfolio) or your own typed list; ranked table with filters, progress/time estimate, stop button and CSV export |
 | Portfolio | Add/remove holdings, current value, profit/loss, return %, allocation (totals per currency) |
 | History | Every analysis is saved; once the next trading day closes the actual price is filled in and the earlier prediction is checked |
 | About | Methodology, limitations, and the full data-source documentation |
 | Offline mode | If Yahoo Finance is unreachable, the app uses the CSVs in `data/historical/` and tells you so |
+| Search by name | Type a company name; Yahoo Finance search finds the ticker, and other matches are offered in the sidebar |
 | New tickers | Any Yahoo ticker works; a model is trained automatically on first use (a few seconds) |
 
 ## Architecture
@@ -202,11 +200,10 @@ Google News RSS. Benchmarks: ^GSPC (S&P 500) and ^NSEI (NIFTY 50).
 * Models are retrained only for new tickers. To refresh a shipped model, delete its files in
   `models/` (it retrains on the next analysis) or run `python model.py`.
 
-## Disclaimer
+## Important note
 
-StockVision AI is an educational decision-support tool. **It is not investment advice**, does not
-know your financial situation, and makes no promise of accuracy or profit. Always do your own
-research and consult a licensed financial adviser before investing.
+StockVision AI is a decision-support tool. Its signals come from a statistical model and simple rules,
+and it does not know your personal finances, so use them alongside your own research.
 
 ## License
 

@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
+import threading
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -32,6 +34,16 @@ PERIOD_DAYS: dict[str, int | None] = {
 }
 
 TICKER_PATTERN = re.compile(r"^[A-Z0-9^.\-=&]{1,20}$")
+
+# Many stocks can be analyzed in parallel (Stock List tab): every write to the shared
+# CSV / manifest files goes through this lock, and files are replaced atomically.
+_WRITE_LOCK = threading.RLock()
+
+
+def _atomic_write_text(path: Path, text: str) -> None:
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(text, encoding="utf-8", newline="\n")
+    os.replace(tmp, path)
 
 TERMS_NOTICE = (
     "Data is retrieved from Yahoo Finance through the open-source `yfinance` library. "
@@ -87,6 +99,79 @@ def normalize_ticker(ticker: str) -> str:
             f"'{ticker}' is not a valid ticker symbol. Use letters/digits such as AAPL or RELIANCE.NS."
         )
     return t
+
+
+SEARCH_TYPES = {"EQUITY", "ETF", "INDEX"}
+
+
+def search_stocks(query: str, limit: int = 8) -> list[dict[str, str]]:
+    """Look up stocks by company name or symbol on Yahoo Finance.
+
+    Returns a list of ``{"symbol", "name", "exchange", "type"}`` dicts, best match first
+    (Yahoo's own ranking). Futures, options and mutual funds are skipped.
+
+    Raises:
+        StockDataError: if Yahoo's search cannot be reached.
+    """
+    import yfinance as yf
+
+    try:
+        quotes = yf.Search(query, max_results=limit * 2, news_count=0).quotes or []
+    except Exception as exc:  # network / parsing problems
+        raise StockDataError(f"Stock search is unavailable right now ({exc}).") from exc
+    out: list[dict[str, str]] = []
+    for q in quotes:
+        sym, kind = str(q.get("symbol") or "").upper(), str(q.get("quoteType") or "").upper()
+        if not sym or kind not in SEARCH_TYPES or not TICKER_PATTERN.match(sym):
+            continue
+        out.append({
+            "symbol": sym,
+            "name": str(q.get("longname") or q.get("shortname") or sym).strip(),
+            "exchange": str(q.get("exchDisp") or q.get("exchange") or ""),
+            "type": kind.title(),
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
+def resolve_symbol(query: str) -> tuple[str, list[dict[str, str]]]:
+    """Turn what the user typed (a company name like "apple" / "hdfc bank", or a
+    ticker like "AAPL" / "TCS.NS") into a Yahoo ticker.
+
+    Returns:
+        (ticker, matches) - ``matches`` are the search results (may be empty when the
+        input was used as a ticker directly).
+
+    Raises:
+        InvalidTickerError: if the input is empty or nothing matches it.
+    """
+    if query is None or not str(query).strip():
+        raise InvalidTickerError("Please enter a stock name or ticker (e.g. Apple, Infosys, TCS.NS).")
+    text = " ".join(str(query).split())
+    upper = text.upper()
+    looks_like_ticker = bool(TICKER_PATTERN.match(upper))
+    # Explicit exchange suffixes / index symbols, or stocks we already have, are used as typed.
+    if looks_like_ticker and ("." in upper or "^" in upper or csv_path(upper).exists()):
+        return upper, []
+    try:
+        matches = search_stocks(text)
+    except StockDataError:
+        if looks_like_ticker:
+            return upper, []  # offline: fall back to treating the input as a ticker
+        raise InvalidTickerError(
+            f"Could not search for '{text}' (no internet connection?). Enter the ticker symbol instead, e.g. AAPL."
+        )
+    if matches:
+        exact = next((m for m in matches if m["symbol"] == upper), None)
+        # Yahoo ranks the most-traded listing first (e.g. "TCS" -> TCS.NS); an exact symbol
+        # match wins only when it is a plain US-style ticker the user typed in capitals.
+        if exact and text == upper and matches[0]["symbol"].split(".")[0] != upper:
+            return exact["symbol"], matches
+        return matches[0]["symbol"], matches
+    if looks_like_ticker:
+        return normalize_ticker(upper), []
+    raise InvalidTickerError(f"No stock found for '{text}'. Check the spelling or try the ticker symbol.")
 
 
 def csv_path(ticker: str) -> Path:
@@ -170,10 +255,11 @@ def load_stored(ticker: str) -> pd.DataFrame | None:
 def save_stored(ticker: str, df: pd.DataFrame) -> Path:
     """Merge ``df`` with any stored CSV (union of dates, new rows win) and save it."""
     path = csv_path(ticker)
-    old = load_stored(ticker)
-    merged = df if old is None else pd.concat([old, df])
-    merged = merged[~merged.index.duplicated(keep="last")].sort_index()
-    merged.to_csv(path, float_format="%.6f", lineterminator="\n")
+    with _WRITE_LOCK:
+        old = load_stored(ticker)
+        merged = df if old is None else pd.concat([old, df])
+        merged = merged[~merged.index.duplicated(keep="last")].sort_index()
+        _atomic_write_text(path, merged.to_csv(float_format="%.6f", lineterminator="\n"))
     return path
 
 
@@ -223,12 +309,18 @@ def update_data_sources(ticker: str, df: pd.DataFrame, period: str, kind: str = 
         period: the yfinance ``period`` argument that was requested.
         kind: ``"stock"`` or ``"benchmark"``.
     """
-    manifest = _load_manifest()
-    files = manifest.setdefault("files", {})
-    prev = files.get(ticker, {})
+    prev = _load_manifest().get("files", {}).get(ticker, {})
     name, exchange, currency = (prev.get("company"), prev.get("exchange"), prev.get("currency"))
     if not name or name == ticker or not exchange or exchange == "Unknown":
-        name, exchange, currency = _company_meta(ticker)
+        name, exchange, currency = _company_meta(ticker)  # network call: kept outside the lock
+    with _WRITE_LOCK:
+        _write_manifest_entry(ticker, df, period, kind, name, exchange, currency)
+
+
+def _write_manifest_entry(ticker: str, df: pd.DataFrame, period: str, kind: str,
+                          name: str, exchange: str, currency: str) -> None:
+    manifest = _load_manifest()
+    files = manifest.setdefault("files", {})
     path = csv_path(ticker)
     files[ticker] = {
         "ticker": ticker,
@@ -257,7 +349,7 @@ def update_data_sources(ticker: str, df: pd.DataFrame, period: str, kind: str = 
         config.BENCHMARK_US: "S&P 500 index - benchmark for US tickers (beta)",
         config.BENCHMARK_INDIA: "NIFTY 50 index - benchmark for NSE (.NS) tickers (beta)",
     }
-    config.DATA_MANIFEST_JSON.write_text(json.dumps(manifest, indent=2), encoding="utf-8", newline="\n")
+    _atomic_write_text(config.DATA_MANIFEST_JSON, json.dumps(manifest, indent=2))
     write_data_sources_md(manifest)
 
 
@@ -320,7 +412,7 @@ def write_data_sources_md(manifest: dict[str, Any] | None = None) -> None:
     for b, desc in manifest.get("benchmarks", {}).items():
         lines.append(f"- **{b}** – {desc}")
     lines.append("")
-    config.DATA_SOURCES_MD.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    _atomic_write_text(config.DATA_SOURCES_MD, "\n".join(lines))
 
 
 def last_download_time(ticker: str) -> datetime | None:

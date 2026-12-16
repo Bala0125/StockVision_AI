@@ -167,7 +167,7 @@ def arrow(slide, x1, y1, x2, y2, color=MUTED):
 
 def footer(slide, n, dark=False):
     col = RGBColor(0x9A, 0xA6, 0xBD) if dark else RGBColor(0x8A, 0x90, 0x99)
-    text(slide, 0.6, 7.0, 9, 0.3, "StockVision AI  ·  " + config.DISCLAIMER, size=10, color=col, name="Footer")
+    text(slide, 0.6, 7.0, 9, 0.3, "StockVision AI  ·  " + config.DATA_NOTE, size=10, color=col, name="Footer")
     text(slide, 11.9, 7.0, 0.8, 0.3, str(n), size=10, color=col, align=PP_ALIGN.RIGHT, name="Slide number")
 
 

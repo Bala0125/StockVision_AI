@@ -85,6 +85,60 @@ def run_analysis(
     return result
 
 
+def summary_row(res: dict[str, Any]) -> dict[str, Any]:
+    """One table row (Stock List tab / CSV export) from a full analysis result."""
+    info, pred, dec = res["info"], res["prediction"], res["decision"]
+    return {
+        "Stock": info.get("name", res["ticker"]), "Ticker": res["ticker"], "Currency": info.get("currency") or "",
+        "Price": info.get("price", pred["last_close"]), "Predicted next close": pred["predicted_price"],
+        "Expected change %": pred["change_pct"], "P(up) %": pred["probability_up"] * 100,
+        "Signal": dec["signal"], "Score": dec["score"], "Confidence %": dec["confidence"],
+        "Risk": res["risk"]["level"], "News": res["sentiment"]["overall"],
+        "RSI": res["technical"].get("rsi"), "Last data": str(pred["as_of"])[:10],
+    }
+
+
+def analyze_many(
+    items: list[str],
+    period: str = config.DEFAULT_PERIOD,
+    include_news: bool = True,
+    workers: int = config.LIST_WORKERS,
+    resolve: bool = True,
+):
+    """Analyze many stocks in parallel. Yields ``(item, row, error)`` as each one finishes.
+
+    ``items`` are names or tickers (``resolve=True`` looks names up) or exact Yahoo tickers
+    (``resolve=False``, used for ready-made lists). Exactly one of ``row`` / ``error`` is set.
+    A failing stock never stops the others.
+    """
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    # Download the two benchmarks once, before the workers start, so they never race for them.
+    for b in (config.BENCHMARK_US, config.BENCHMARK_INDIA):
+        try:
+            data_mod.fetch_stock_data(b, "2y", kind="benchmark")
+        except Exception as exc:
+            logger.warning("Benchmark %s unavailable: %s", b, exc)
+
+    def one(item: str) -> dict[str, Any]:
+        t = data_mod.resolve_symbol(item)[0] if resolve else data_mod.normalize_ticker(item)
+        return summary_row(run_analysis(t, period, save=False, include_news=include_news))
+
+    pool = ThreadPoolExecutor(max_workers=max(1, workers))
+    try:
+        futures = {pool.submit(one, it): it for it in items}
+        for fut in as_completed(futures):
+            item = futures[fut]
+            try:
+                yield item, fut.result(), None
+            except Exception as exc:  # report per stock, keep going
+                yield item, None, str(exc)
+    finally:
+        # If the caller stops early (user clicks Stop / another button), drop the queued stocks
+        # instead of waiting for the whole list.
+        pool.shutdown(wait=False, cancel_futures=True)
+
+
 def format_report(res: dict[str, Any]) -> str:
     """Plain-text report used by the CLI."""
     d, p = res["decision"], res["prediction"]
@@ -97,7 +151,6 @@ def format_report(res: dict[str, Any]) -> str:
         "Reasons:",
         *[f"  * {r}" if not r.startswith("  -") else f"    {r.strip()}" for r in d["reasons"]],
         *[f"NOTE: {n}" for n in res["notices"]],
-        config.DISCLAIMER,
     ]
     return "\n".join(lines)
 

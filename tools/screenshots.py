@@ -17,7 +17,7 @@ from playwright.sync_api import Page, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "deliverables" / "screenshots"
-TABS = ["Analysis", "Model Performance", "Portfolio", "History", "About"]
+TABS = ["Analysis", "Portfolio", "History", "About"]
 
 
 def wait_idle(page: Page, timeout: int = 180_000) -> None:

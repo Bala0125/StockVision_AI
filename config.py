@@ -91,7 +91,10 @@ ENGINE_WEIGHTS: dict[str, float] = {
 BUY_THRESHOLD: float = 0.15    # score >= this -> BUY
 SELL_THRESHOLD: float = -0.15  # score <= this -> SELL
 
-DISCLAIMER: str = "For educational purposes only. Not financial advice."
+# Short data note shown in the footer (market data comes from Yahoo Finance).
+DATA_NOTE: str = "Market data by Yahoo Finance; quotes may be delayed."
+MAX_LIST_SIZE: int = 3000  # safety cap for one Stock List run (all NSE stocks fit)
+LIST_WORKERS: int = 4      # stocks analysed in parallel on the Stock List tab (more = faster, but Yahoo may throttle)
 
 # Risk level -> factor score (high risk lowers the overall score)
 RISK_SCORES: dict[str, float] = {"Low": 0.5, "Medium": 0.0, "High": -0.8}

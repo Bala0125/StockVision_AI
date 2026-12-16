@@ -40,7 +40,7 @@ organisation that purchased a copy of StockVision AI ("Licensee").
        providers' terms. See data/DATA_SOURCES.md.
 
 4. NO FINANCIAL ADVICE
-   The Software is an educational decision-support tool. Its signals, predictions
+   The Software is a decision-support tool. Its signals, predictions
    and explanations are NOT investment, financial, legal or tax advice. Licensee
    is solely responsible for any decisions made using the Software and for any
    disclaimers required when offering it to others.

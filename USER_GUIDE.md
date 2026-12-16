@@ -2,8 +2,6 @@
 
 This guide is for non-technical users. No programming is needed.
 
-> ⚠️ **For educational purposes only. Not financial advice.**
-
 ---
 
 ## 1. Install (one time)
@@ -28,8 +26,9 @@ while you use the app, and close it when you are done.
 ## 3. Using the app
 
 ### Sidebar
-- **Ticker symbol** – the stock's code. US stocks: `AAPL`, `MSFT`, `GOOGL`.
-  Indian NSE stocks: add `.NS`, e.g. `TCS.NS`, `RELIANCE.NS`, `INFY.NS`.
+- **Stock name or ticker** – type the company name (`Apple`, `Tesla`, `HDFC Bank`, `Tata Motors`) or its
+  code (`AAPL`, `MSFT`, `TCS.NS`). If the app picks the wrong company, click the right one under
+  **Other matches**. Indian NSE codes end in `.NS`.
 - **Chart period** – how much history the charts show (1 year by default).
 - **Analyze** – runs the analysis. **Quick picks** run a sample stock with one click.
 
@@ -42,10 +41,19 @@ while you use the app, and close it when you are done.
 - **News sentiment**: recent headlines, each marked Positive / Neutral / Negative.
 - **Risk**: volatility, maximum drawdown and beta, summarised as Low / Medium / High.
 
-### Tab 2 – Model Performance
-How well the AI model did on the most recent ~2 years of data it never saw during training,
-compared with simple "rule of thumb" baselines. The results are reported honestly: next-day moves
-are very hard to predict, and the model is roughly as good as the baselines.
+### Tab 2 – Stock List
+Analyze whole groups of stocks in one go:
+- **📚 Ready-made list**: NIFTY 50, Next 50, 100, Midcap, Smallcap, NIFTY 500, sector lists (Bank, Financial
+  Services, IT, Pharma, Auto, FMCG, Metal, Energy, Realty), **all NSE-listed stocks**, the S&P 500, US most
+  active / top gainers / top losers / undervalued large caps / growth tech, the stocks you have already
+  analyzed, and your portfolio. You can narrow a list by sector.
+- **✍️ Type my own list**: names or tickers separated by commas or one per line.
+
+The screen shows how many stocks and roughly how long it will take, then a progress bar while 4 stocks run
+at a time. The result is one table ranked from the strongest BUY to the strongest SELL (price, predicted
+next close, chance of a rise, signal, confidence, risk, news, RSI). Filter it by signal, risk or minimum
+confidence; **Download all results as CSV**; **Open in Analysis tab** for full detail. **⏹ Stop** ends a long
+run and keeps what is finished. Switch off **Include news sentiment** for very large lists to save time.
 
 ### Tab 3 – Portfolio
 Add stocks you own (ticker, quantity, buy price, buy date) to see current value, profit/loss and

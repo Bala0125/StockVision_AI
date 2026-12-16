@@ -133,3 +133,26 @@ def test_slice_period(synthetic_df):
     out = data.slice_period(synthetic_df, "1y")
     assert (out.index.max() - out.index.min()).days <= 366
     assert len(data.slice_period(synthetic_df, "max")) == len(synthetic_df)
+
+
+def test_resolve_symbol_uses_search_and_suffixes(monkeypatch):
+    monkeypatch.setattr(data, "search_stocks", lambda q, limit=8: [
+        {"symbol": "HDFCBANK.NS", "name": "HDFC Bank", "exchange": "NSE", "type": "Equity"},
+        {"symbol": "HDB", "name": "HDFC Bank ADR", "exchange": "NYSE", "type": "Equity"}])
+    tk, matches = data.resolve_symbol("  hdfc   bank ")
+    assert tk == "HDFCBANK.NS" and len(matches) == 2
+    assert data.resolve_symbol("infy.ns") == ("INFY.NS", [])  # explicit suffix used as typed
+
+
+def test_resolve_symbol_errors(monkeypatch):
+    monkeypatch.setattr(data, "search_stocks", lambda q, limit=8: [])
+    with pytest.raises(data.InvalidTickerError, match="No stock found"):
+        data.resolve_symbol("no such company")
+    with pytest.raises(data.InvalidTickerError):
+        data.resolve_symbol("   ")
+
+    def offline(*a, **k):
+        raise data.StockDataError("offline")
+
+    monkeypatch.setattr(data, "search_stocks", offline)
+    assert data.resolve_symbol("nvda") == ("NVDA", [])  # offline: ticker-like input used directly

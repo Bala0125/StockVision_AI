@@ -143,7 +143,7 @@ def page_deco(canvas, doc) -> None:
     canvas.saveState()
     canvas.setFont("Helvetica", 7.5)
     canvas.setFillColor(GREY)
-    canvas.drawString(2 * cm, 1.2 * cm, "StockVision AI – Project Report · " + config.DISCLAIMER)
+    canvas.drawString(2 * cm, 1.2 * cm, "StockVision AI – Project Report · " + config.DATA_NOTE)
     canvas.drawRightString(A4[0] - 2 * cm, 1.2 * cm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -169,7 +169,7 @@ def main() -> None:
           P(f"<font size=11>Project Report<br/>{date.today().strftime('%d %B %Y')}<br/><br/>[Author / Seller name]</font>",
             ParagraphStyle("t4", alignment=TA_CENTER, leading=16)),
           Spacer(1, 3 * cm),
-          P(f"<b>{config.DISCLAIMER}</b>", ParagraphStyle("t5", alignment=TA_CENTER, textColor=colors.HexColor("#7a5200"))),
+          P(f"<b>{config.DATA_NOTE}</b>", ParagraphStyle("t5", alignment=TA_CENTER, textColor=colors.HexColor("#7a5200"))),
           PageBreak()]
 
     # ---------------------------------------------------------------- contents

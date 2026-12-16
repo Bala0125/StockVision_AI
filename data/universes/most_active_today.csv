@@ -1,0 +1,132 @@
+symbol,name,sector
+NVDA,NVIDIA Corporation,NasdaqGS
+ANT,"Anthropic, PBC",NasdaqGS
+ORCL,Oracle Corporation,NYSE
+SPCX,Space Exploration Technologies Corp.,NasdaqGS
+SNDK,Sandisk Corporation,NasdaqGS
+PFE,Pfizer Inc.,NYSE
+STLA,Stellantis N.V.,NYSE
+IREN,IREN Limited,NasdaqGS
+INTC,Intel Corporation,NasdaqGS
+NIO,NIO Inc.,NYSE
+SOFI,"SoFi Technologies, Inc.",NasdaqGS
+CRWV,"CoreWeave, Inc.",NasdaqGS
+GRAB,Grab Holdings Limited,NasdaqGS
+NU,Nu Holdings Ltd.,NYSE
+NOK,Nokia Oyj,NYSE
+HL,Hecla Mining Company,NYSE
+WULF,TeraWulf Inc.,NasdaqCM
+BAC,Bank of America Corporation,NYSE
+F,Ford Motor Company,NYSE
+MU,"Micron Technology, Inc.",NasdaqGS
+PATH,"UiPath, Inc.",NYSE
+AAL,American Airlines Group Inc.,NasdaqGS
+CIFR,Cipher Digital Inc.,NasdaqGS
+RIG,Transocean Ltd.,NYSE
+LYG,Lloyds Banking Group plc,NYSE
+TSLA,"Tesla, Inc.",NasdaqGS
+BBD,Banco Bradesco S.A.,NYSE
+RYTM,"Rhythm Pharmaceuticals, Inc.",NasdaqGM
+CDE,"Coeur Mining, Inc.",NYSE
+ONDS,Ondas Inc.,NasdaqCM
+NFLX,"Netflix, Inc.",NasdaqGS
+MSTR,Strategy Inc,NasdaqGS
+AAPL,Apple Inc.,NasdaqGS
+T,AT&T Inc.,NYSE
+SNAP,Snap Inc.,NYSE
+VALE,Vale S.A.,NYSE
+BMNR,"Bitmine Immersion Technologies, Inc.",NYSE
+RKT,"Rocket Companies, Inc.",NYSE
+PCG,PG&E Corporation,NYSE
+AMZN,"Amazon.com, Inc.",NasdaqGS
+SLS,"SELLAS Life Sciences Group, Inc.",NasdaqCM
+RIVN,"Rivian Automotive, Inc.",NasdaqGS
+ACHR,Archer Aviation Inc.,NYSE
+HBAN,Huntington Bancshares Incorporated,NasdaqGS
+IONQ,"IonQ, Inc.",NYSE
+SKYD,Skydance Corporation,NYSE
+SMCI,"Super Micro Computer, Inc.",NasdaqGS
+OWL,Blue Owl Capital Inc.,NYSE
+ABEV,Ambev S.A.,NYSE
+MSFT,Microsoft Corporation,NasdaqGS
+BB,BlackBerry Limited,NYSE
+AMC,"AMC Entertainment Holdings, Inc.",NYSE
+AMD,"Advanced Micro Devices, Inc.",NasdaqGS
+AVGO,Broadcom Inc.,NasdaqGS
+AUR,"Aurora Innovation, Inc.",NasdaqGS
+UBER,"Uber Technologies, Inc.",NYSE
+NBIS,Nebius Group N.V.,NasdaqGS
+GOOGL,Alphabet Inc.,NasdaqGS
+APLD,Applied Digital Corporation,NasdaqGS
+JOBY,"Joby Aviation, Inc.",NYSE
+ITUB,Itaú Unibanco Holding S.A.,NYSE
+BTG,B2Gold Corp.,NYSE American
+CMCSA,Comcast Corporation,NasdaqGS
+SKHY,SK hynix Inc.,NasdaqGS
+AAOI,"Applied Optoelectronics, Inc.",NasdaqGM
+AGNC,AGNC Investment Corp.,NasdaqGS
+CORZ,"Core Scientific, Inc.",NasdaqGS
+DKNG,DraftKings Inc.,NasdaqGS
+RKLB,Rocket Lab Corporation,NasdaqGS
+BMY,Bristol-Myers Squibb Company,NYSE
+VZ,Verizon Communications Inc.,NYSE
+HOOD,"Robinhood Markets, Inc.",NasdaqGS
+CSCO,"Cisco Systems, Inc.",NasdaqGS
+CRCL,Circle Internet Group,NYSE
+QBTS,D-Wave Quantum Inc.,NasdaqGS
+KHC,The Kraft Heinz Company,NYSE
+MRVL,"Marvell Technology, Inc.",NasdaqGS
+HLN,Haleon plc,NYSE
+KEY,KeyCorp,NYSE
+TKC,Turkcell Iletisim Hizmetleri A.S.,NYSE
+RGTI,"Rigetti Computing, Inc.",NasdaqCM
+PBR-A,Petróleo Brasileiro S.A. - Petrobras,NYSE
+CLF,Cleveland-Cliffs Inc.,NYSE
+BP,BP p.l.c.,NYSE
+NKE,"NIKE, Inc.",NYSE
+IBRX,"ImmunityBio, Inc.",NasdaqGS
+ERAS,"Erasca, Inc.",NasdaqGS
+TME,Tencent Music Entertainment Group,NYSE
+NOW,"ServiceNow, Inc.",NYSE
+CNH,CNH Industrial N.V.,NYSE
+SHOP,Shopify Inc.,NasdaqGS
+KMI,"Kinder Morgan, Inc.",NYSE
+FIG,"Figma, Inc.",NYSE
+NET,"Cloudflare, Inc.",NYSE
+PBR,Petróleo Brasileiro S.A. - Petrobras,NYSE
+GGB,Gerdau S.A.,NYSE
+MCHP,Microchip Technology Incorporated,NasdaqGS
+RLAY,"Relay Therapeutics, Inc.",NasdaqGM
+GOOG,Alphabet Inc.,NasdaqGS
+KO,The Coca-Cola Company,NYSE
+CPRT,"Copart, Inc.",NasdaqGS
+QXO,"QXO, Inc.",NYSE
+BCS,Barclays PLC,NYSE
+SMDS,DS Smith plc,NYSE
+BTE,Baytex Energy Corp.,NYSE
+XPEV,XPeng Inc.,NYSE
+SLB,SLB N.V.,NYSE
+CCL,Carnival Corporation Ltd.,NYSE
+NCLH,Norwegian Cruise Line Holdings Ltd.,NYSE
+HIMS,"Hims & Hers Health, Inc.",NYSE
+VG,"Venture Global, Inc.",NYSE
+META,"Meta Platforms, Inc.",NasdaqGS
+TSM,Taiwan Semiconductor Manufacturing Company Limited,NYSE
+APH,Amphenol Corporation,NYSE
+ARCC,Ares Capital Corporation,NasdaqGS
+OKLO,Oklo Inc.,NYSE
+DVN,Devon Energy Corporation,NYSE
+FCX,Freeport-McMoRan Inc.,NYSE
+ASTS,"AST SpaceMobile, Inc.",NasdaqGS
+COIN,"Coinbase Global, Inc.",NasdaqGS
+CMG,"Chipotle Mexican Grill, Inc.",NYSE
+RBLX,Roblox Corporation,NYSE
+PINS,"Pinterest, Inc.",NYSE
+PL,Planet Labs PBC,NYSE
+VFC,V.F. Corporation,NYSE
+INFY,Infosys Limited,NYSE
+LYFT,"Lyft, Inc.",NasdaqGS
+RIOT,"Riot Platforms, Inc.",NasdaqCM
+U,Unity Software Inc.,NYSE
+ACI,"Albertsons Companies, Inc.",NYSE
+WFC,Wells Fargo & Company,NYSE
